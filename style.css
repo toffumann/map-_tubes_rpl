@@ -1,0 +1,105 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: ;
+}
+
+header {
+  background-color: #darkblue; /* abu muda (bisa ganti jadi putih/warna lain) */
+  border-bottom: 1px solid #ddd; /* biar keliatan pembatas */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  position: fixed;
+  transition: top 0.3s ease-in-out;
+}
+
+header.hide {
+  top: -80px; /* sesuaikan tinggi navbar kamu */
+}
+
+#home {
+  background-color: #green; 
+  min-height: 100vh; /* biar full tinggi layar */
+  padding: 20px;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+#home {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+#map {
+  width: 100%;
+  height: 575px;
+  position: relative;
+  z-index: 1; /* map di bawah */
+}
+
+#mapOverlay #map-text{
+  z-index: 3;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 2; /* di atas map */
+  transition: opacity 0.5s ease;
+}
+
+.overlay-home {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* full layar */
+  z-index: 2; /* di atas map */
+  background: rgba(255, 255, 255, 0.8); /* semi transparan */
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%; /* posisinya di tengah */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white; /* biar kontras dengan overlay */
+  text-align: center;
+  z-index: 3; /* lebih tinggi dari overlay */
+}
+
+/* default overlay aktif */
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* kalau tidak aktif, overlay menghilang */
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu {
+  margin :20px;
+  border :2px;
+  text-align: center;
+}
