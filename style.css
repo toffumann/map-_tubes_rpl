@@ -5,12 +5,11 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
+  font-family: 'Poppins',sans-serif;
   background-color: ;
 }
 
 header {
-  background-color: #darkblue; /* abu muda (bisa ganti jadi putih/warna lain) */
   border-bottom: 1px solid #ddd; /* biar keliatan pembatas */
   top: 0;
   left: 0;
@@ -25,7 +24,6 @@ header.hide {
 }
 
 #home {
-  background-color: #green; 
   min-height: 100vh; /* biar full tinggi layar */
   padding: 20px;
 }
@@ -40,7 +38,6 @@ header.hide {
 
 #home {
   position: relative;
-  z-index: 1;
   padding: 20px;
 }
 
@@ -61,7 +58,12 @@ header.hide {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   z-index: 2; /* di atas map */
   transition: opacity 0.5s ease;
 }
@@ -84,6 +86,34 @@ header.hide {
   color: white; /* biar kontras dengan overlay */
   text-align: center;
   z-index: 3; /* lebih tinggi dari overlay */
+  background: rgba(0, 0, 0, 0.45);
+  padding: 30px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+}
+
+#overlay-text h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+#overlay-text p {
+  font-size: 1.2rem;
+  color: #f0f0f0;
+  margin-bottom: 25px;
+}
+
+#overlay-text {
+  animation: fadeInUp 2s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 /* default overlay aktif */
@@ -102,4 +132,54 @@ header.hide {
   margin :20px;
   border :2px;
   text-align: center;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #ffffff !important;
+  transition: 0.3s;
+}
+
+.navbar {
+  background-color: #6f42c1 !important; /* ungu khas Bootstrap */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar .nav-link:hover {
+  color: #d9c6ff !important; /* ungu muda saat hover */
+  padding: 0.75rem 2rem; /* jarak atas-bawah dan kiri-kanan */
+}
+
+.navbar-nav {
+  gap: 1.5rem; /* jarak antar item navbar */
+}
+
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between; /* SIDAB di kiri, menu di tengah */
+  align-items: center;
+}
+
+.navbar-collapse {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.home-section-futuristic {
+  background: linear-gradient(135deg, #6f42c1, #4b2c82);
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.feature-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: 0.4s;
+}
+
+.feature-glass:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2);
 }

@@ -5,7 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const mapLink = document.getElementById("mapLink");
   const mapOverlay = document.getElementById("mapOverlay");
   const homeLink = document.getElementById("homeLink");
-  const header = document.querySelector("header")
+  const topLink = document.getElementById("topLink");
+  const lihatLink = document.getElementById("lihatBengkelSekarang");
+  const header = document.querySelector("header");
 
   // Inisialisasi Leaflet Map (map tetap jalan di bawah overlay)
   const map = L.map("map").setView([-0.900220, 119.878139], 15);
@@ -76,6 +78,13 @@ document.addEventListener("DOMContentLoaded", function () {
    mapOverlay.style.display = "flex"; // munculkan overlay (gunakan flex biar tetap center)
    mapOverlay.classList.remove("hidden");
    document.querySelector("#home").scrollIntoView({ behavior: "smooth" });
+  });
+
+  topLink.addEventListener("click", function (e) {
+   e.preventDefault();
+   mapOverlay.style.display = "flex"; // munculkan overlay (gunakan flex biar tetap center)
+   mapOverlay.classList.remove("hidden");
+   document.querySelector("#mapOverlay").scrollIntoView({ behavior: "smooth" });
   });
 
   window.addEventListener("scroll", function () {
