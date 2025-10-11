@@ -7,7 +7,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const homeLink = document.getElementById("homeLink");
   const topLink = document.getElementById("topLink");
   const lihatLink = document.getElementById("lihatBengkelSekarang");
+  
   const header = document.querySelector("header");
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  const navbarCollapse = document.querySelector('.navbar-collapse');
 
   // Inisialisasi Leaflet Map (map tetap jalan di bawah overlay)
   const map = L.map("map").setView([-0.900220, 119.878139], 15);
@@ -86,6 +89,15 @@ document.addEventListener("DOMContentLoaded", function () {
    mapOverlay.classList.remove("hidden");
    document.querySelector("#mapOverlay").scrollIntoView({ behavior: "smooth" });
   });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+      if (bsCollapse) {
+        bsCollapse.hide(); // Tutup menu
+      }
+    });
+  })
 
   window.addEventListener("scroll", function () {
     const currentScroll = window.pageYOffset;

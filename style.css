@@ -6,7 +6,6 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Poppins',sans-serif;
-  background-color: ;
 }
 
 header {
@@ -182,4 +181,137 @@ header.hide {
 .feature-glass:hover {
   transform: translateY(-10px);
   background: rgba(255, 255, 255, 0.2);
+}
+
+.about-section {
+  background: #f8f9fa;
+}
+
+.about-section h2 {
+  color: #333;
+}
+
+.about-section p {
+  line-height: 1.8;
+}
+
+.about-section img {
+  transition: transform 0.3s ease;
+}
+
+.about-section img:hover {
+  transform: scale(1.03);
+}
+
+.btn-primary {
+  background-color: #6f42c1;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #5b36a1;
+}
+
+/* === RESPONSIVE LAYOUT UNTUK HP === */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar .container-fluid {
+    align-items: center;
+  }
+
+  .navbar-collapse {
+    position: static;
+    transform: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-nav {
+    gap: 1rem;
+  }
+
+  /* Overlay (headline di atas map) */
+  .overlay-text {
+    max-width: 90%;
+    padding: 20px 25px;
+  }
+
+  #overlay-text h1 {
+    font-size: 1.5rem;
+  }
+
+  #overlay-text p {
+    font-size: 0.95rem;
+  }
+
+  /* Map Section */
+  #map {
+    height: 400px; /* kurangi tinggi biar muat di HP */
+  }
+
+  /* About Section */
+  .about-section {
+    text-align: center;
+    padding: 40px 15px;
+  }
+
+  .about-section h2 {
+    font-size: 1.4rem;
+  }
+
+  .about-section p {
+    font-size: 0.9rem;
+  }
+
+  .about-section img {
+    margin-bottom: 15px;
+  }
+
+  /* Home Section */
+  .home-section-futuristic {
+    padding: 80px 20px;
+  }
+
+  .feature-glass {
+    margin-bottom: 20px;
+  }
+
+  /* Tombol dan teks */
+  .btn-primary {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay-text {
+    padding: 15px 20px;
+  }
+
+  #overlay-text h1 {
+    font-size: 1.2rem;
+  }
+
+  #overlay-text p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    text-align: center;  /* agar teks di tengah di HP */
+    padding: 60px 20px;
+  }
+
+  .about-section img {
+    margin-bottom: 20px;
+  }
+
+  .about-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-section p {
+    font-size: 0.95rem;
+  }
 }
