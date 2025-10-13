@@ -1,0 +1,337 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins',sans-serif;
+}
+
+header {
+  border-bottom: 1px solid #ddd; /* biar keliatan pembatas */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  position: fixed;
+  transition: top 0.3s ease-in-out;
+}
+
+header.hide {
+  top: -80px; /* sesuaikan tinggi navbar kamu */
+}
+
+#home {
+  min-height: 100vh; /* biar full tinggi layar */
+  padding: 20px;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+#home {
+  position: relative;
+  padding: 20px;
+}
+
+#map {
+  width: 100%;
+  height: 575px;
+  position: relative;
+  z-index: 1; /* map di bawah */
+}
+
+#mapOverlay #map-text{
+  z-index: 3;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 2; /* di atas map */
+  transition: opacity 0.5s ease;
+}
+
+.overlay-home {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* full layar */
+  z-index: 2; /* di atas map */
+  background: rgba(255, 255, 255, 0.8); /* semi transparan */
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%; /* posisinya di tengah */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white; /* biar kontras dengan overlay */
+  text-align: center;
+  z-index: 3; /* lebih tinggi dari overlay */
+  background: rgba(0, 0, 0, 0.45);
+  padding: 30px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+}
+
+#overlay-text h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+#overlay-text p {
+  font-size: 1.2rem;
+  color: #f0f0f0;
+  margin-bottom: 25px;
+}
+
+#overlay-text {
+  animation: fadeInUp 2s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* default overlay aktif */
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* kalau tidak aktif, overlay menghilang */
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu {
+  margin :20px;
+  border :2px;
+  text-align: center;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #ffffff !important;
+  transition: 0.3s;
+}
+
+.navbar {
+  background-color: #6f42c1 !important; /* ungu khas Bootstrap */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar .nav-link:hover {
+  color: #d9c6ff !important; /* ungu muda saat hover */
+  padding: 0.75rem 2rem; /* jarak atas-bawah dan kiri-kanan */
+}
+
+.navbar-nav {
+  gap: 1.5rem; /* jarak antar item navbar */
+}
+
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between; /* SIDAB di kiri, menu di tengah */
+  align-items: center;
+}
+
+.navbar-collapse {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.home-section-futuristic {
+  background: linear-gradient(135deg, #6f42c1, #4b2c82);
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.feature-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: 0.4s;
+}
+
+.feature-glass:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.about-section {
+  background: #f8f9fa;
+}
+
+.about-section h2 {
+  color: #333;
+}
+
+.about-section p {
+  line-height: 1.8;
+}
+
+.about-section img {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #6f42c1;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #5b36a1;
+}
+
+.carousel-inner img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.8s ease;
+}
+
+.carousel-inner img:hover {
+  transform: scale(1.05);
+}
+
+/* === RESPONSIVE LAYOUT UNTUK HP === */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar .container-fluid {
+    align-items: center;
+  }
+
+  .navbar-collapse {
+    position: static;
+    transform: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-nav {
+    gap: 1rem;
+  }
+
+  /* Overlay (headline di atas map) */
+  .overlay-text {
+    max-width: 90%;
+    padding: 20px 25px;
+  }
+
+  #overlay-text h1 {
+    font-size: 1.5rem;
+  }
+
+  #overlay-text p {
+    font-size: 0.95rem;
+  }
+
+  /* Map Section */
+  #map {
+    height: 400px; /* kurangi tinggi biar muat di HP */
+  }
+
+  /* About Section */
+  .about-section {
+    text-align: center;
+    padding: 40px 15px;
+  }
+
+  .about-section h2 {
+    font-size: 1.4rem;
+  }
+
+  .about-section p {
+    font-size: 0.9rem;
+  }
+
+  .about-section img {
+    margin-bottom: 15px;
+  }
+
+  /* Home Section */
+  .home-section-futuristic {
+    padding: 80px 20px;
+  }
+
+  .feature-glass {
+    margin-bottom: 20px;
+  }
+
+  /* Tombol dan teks */
+  .btn-primary {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay-text {
+    padding: 15px 20px;
+  }
+
+  #overlay-text h1 {
+    font-size: 1.2rem;
+  }
+
+  #overlay-text p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    text-align: center;  /* agar teks di tengah di HP */
+    padding: 60px 20px;
+  }
+
+  .about-section img {
+    margin-bottom: 20px;
+  }
+
+  .about-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-section p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-inner img {
+    height: 200px;           /* turunkan tinggi agar pas di layar HP */
+    object-fit: cover;       /* tetap isi penuh tanpa distorsi */
+    border-radius: 20px;
+  }
+
+  .carousel {
+    width: 100%;             /* pastikan slider tidak kepotong */
+  }
+}

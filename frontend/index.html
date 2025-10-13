@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAP-BANG</title>
+
+  <!-- Leaflet & Plugin CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css">
+
+  <!-- BootstapCss -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <<header class="fixed-top">
+  <nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-white" href="#mapOverlay" id="topLink">
+        <i class="bi bi-map-fill me-2"></i> MAP-BANG
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home" id="homeLink">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mapSection" id="mapLink">Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        </ul>
+      </div>
+    </div> 
+  </nav>
+</header>
+
+  <main>
+    <section id="mapSection" class="section position-relative">
+      <div id="map"></div>
+        <div id="mapOverlay" class="overlay d-flex justify-content-center align-items-center">
+          <div id="overlay-text" class="text-center text-white">
+            <h1>Cari Toko Bangunan Terdekat? Kami Tunjukkan Jalannya</h1>
+            <p>Temukan toko alat & bahan bangunan terdekat dari lokasi Anda menggunakan peta interaktif kami</p>
+          </div>
+        </div>
+    </section>
+    <!-- HOME SECTION -->
+    <section id="home" class="home-section-futuristic text-center text-white">
+      <div class="container py-5">
+        <h2 class="fw-bold mb-4 fadeInDown">Kenapa Memilih MAP-BANG?</h2>
+        <p class="text-light mb-5 fadeInUp">MAP-BANG memudahkan kamu menemukan toko alat dan bahan bangunan terdekat dengan peta cerdas yang interaktif dan cepat.</p>
+
+        <div class="row justify-content-center g-4">
+          <div class="col-md-3 fadeInUp">
+            <div class="feature-glass p-4 rounded-4 shadow-lg">
+              <i class="bi bi-geo-alt fs-1 text-warning mb-3"></i>
+              <h5>Peta Toko Bangunan</h5>
+              <p class="small text-light">Lihat lokasi Toko Alat&Bahan bangunan di peta real-time.</p>
+            </div>
+          </div>
+          <div class="col-md-3 fadeInUp" style="animation-delay:0.2s;">
+            <div class="feature-glass p-4 rounded-4 shadow-lg">
+              <i class="bi bi-shop fs-1 text-info mb-3"></i>
+              <h5>Toko Terdekat</h5>
+              <p class="small text-light">Temukan Toko Alat&Bahan bangunan terdekat dengan posisimu.</p>
+            </div>
+          </div>
+          <div class="col-md-3 fadeInUp" style="animation-delay:0.4s;">
+            <div class="feature-glass p-4 rounded-4 shadow-lg">
+              <i class="bi bi-compass fs-1 text-success mb-3"></i>
+              <h5>Petunjuk Arah</h5>
+              <p class="small text-light">Dapatkan rute tercepat ke toko pilihanmu.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 fadeInUp" style="animation-delay:0.6s;">
+          <a href="#mapSection" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold">
+          <i class="bi bi-map me-2"></i> Lihat Toko Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section py-5">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <!-- Gambar Carousel -->
+          <div class="col-md-6 mb-4 mb-md-0">
+            <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+              <div class="carousel-inner rounded-4 shadow">
+                <div class="carousel-item active">
+                  <img src="img/canda" class="d-block w-100" alt="canda1">
+                </div>
+                <div class="carousel-item">
+                  <img src="img/about1" class="d-block w-100" alt="Toko Bangunan 1">
+                </div>
+                <div class="carousel-item">
+                  <img src="img/about2" class="d-block w-100" alt="Toko Bangunan 2">
+                </div>
+                <div class="carousel-item">
+                  <img src="img/about3" class="d-block w-100" alt="Toko Bangunan 3">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <h2 class="fw-bold mb-3">Tentang Sistem Pemetaan Toko Bangunan</h2>
+            <p class="text-muted mb-4">
+              Sistem ini dibuat untuk mempermudah masyarakat dalam menemukan toko alat dan bahan bangunan terdekat. 
+              Dengan menggunakan peta interaktif, pengguna dapat melihat lokasi toko secara real-time, 
+              mendapatkan informasi arah, dan mengetahui ketersediaan bahan bangunan di sekitar mereka.
+            </p>
+
+            <ul class="list-unstyled text-muted">
+              <li><i class="bi bi-geo-alt-fill text-primary me-2"></i> Menampilkan lokasi toko secara akurat</li>
+              <li><i class="bi bi-tools text-primary me-2"></i> Memudahkan mencari alat dan bahan bangunan</li>
+              <li><i class="bi bi-lightning-charge-fill text-primary me-2"></i> Akses cepat dan mudah digunakan</li>
+            </ul>
+
+            <div class="mt-4">
+              <a href="#mapSection" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-map me-2"></i> Coba Sekarang
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Library JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- JS buatan kita -->
+  <script src="main.js"></script>
+</body>
+</html>
